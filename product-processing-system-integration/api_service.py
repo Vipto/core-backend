@@ -2,13 +2,26 @@ import io
 import json
 import logging
 import base64
+import binascii
 import re
+import sys
+import os
 from typing import List, Optional
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException, status
 from fastapi.responses import RedirectResponse
 from pydantic import BaseModel, Field, ValidationError
 from PIL import Image, ImageOps
 import ollama
+
+# ---------------------------------------------------------------------------
+# Make the repo root importable so `pipelines` package resolves correctly
+# when this file is run from product-processing-system-integration/
+# ---------------------------------------------------------------------------
+_REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+
+from pipelines.image_validator import validate_product_image  # noqa: E402
 
 # ------------------------------------------------------------------------------
 # Configuration & Logging Setup
@@ -139,13 +152,46 @@ async def analyze_product(
     if file:
         raw_bytes = await file.read()
     else:
-        try:
-            raw_bytes = base64.b64decode(image_base64)
-        except Exception:
+        if not image_base64:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
-                detail="Invalid base64 encoding string."
+                detail="Either a file or image_base64 is required.",
             )
+
+        try:
+            raw_bytes = base64.b64decode(image_base64, validate=True)
+        except (ValueError, binascii.Error):
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Invalid base64 encoding string.",
+            )
+    # # Read payload
+    # if file:
+    #     raw_bytes = await file.read()
+    # else:
+    #     try:
+    #         raw_bytes = base64.b64decode(image_base64)
+    #     except Exception:
+    #         raise HTTPException(
+    #             status_code=status.HTTP_400_BAD_REQUEST,
+    #             detail="Invalid base64 encoding string."
+    #         )
+
+    # ------------------------------------------------------------------
+    # Pre-inference quality guardrail  (CPU-only, < 50 ms)
+    # Rejects blurry / dark / glared photos before touching the GPU.
+    # ------------------------------------------------------------------
+    quality_check = validate_product_image(raw_bytes)
+    if not quality_check["is_valid"]:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail={
+                "error": quality_check["reason"],
+                "user_message": quality_check["user_message"],
+                **{k: v for k, v in quality_check.items()
+                   if k not in ("is_valid", "reason", "user_message")},
+            },
+        )
 
     # Resize image to save VRAM and reduce latency
     optimized_bytes = preprocess_image_bytes(raw_bytes, max_edge=MAX_IMAGE_EDGE)
@@ -166,7 +212,7 @@ async def analyze_product(
             options={"temperature": 0}
         )
 
-        content = response.message.content.strip()
+        content = (response.message.content or "").strip()
 
         # Clean markdown code blocks if Ollama wraps the JSON
         if content.startswith("```"):

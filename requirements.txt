@@ -1,0 +1,16 @@
+opencv-python-headless
+numpy
+Pillow
+pydantic
+fastapi
+uvicorn
+python-multipart
+ollama
+httpx
+pytest
+torch 
+torchvision
+onnxruntime
+huggingface_hub
+transformers
+sentencepiece
