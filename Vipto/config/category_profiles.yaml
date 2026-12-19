@@ -1,0 +1,212 @@
+# Category profiles for Vipto AI product image enhancement.
+# Every profile defines safe, generic, brand-free scene parameters.
+
+default_profile: neutral_studio
+
+style_modifiers:
+  professional:
+    lighting_suffix: "crisp commercial studio key light with balanced fill"
+    camera_suffix: "50mm lens, f/5.6, tack-sharp product focus"
+    props_mode: "minimal"
+  lifestyle:
+    lighting_suffix: "warm natural window sunlight with gentle ambient bounce"
+    camera_suffix: "35mm lens, f/2.8, soft natural background bokeh"
+    props_mode: "full"
+  minimal:
+    lighting_suffix: "soft diffused overhead daylight, clean soft contact shadow"
+    camera_suffix: "50mm lens, f/8, clean uncluttered composition"
+    props_mode: "none"
+  artistic:
+    lighting_suffix: "directional golden-hour rim light with subtle depth contrast"
+    camera_suffix: "85mm lens, f/2.8, editorial shallow depth of field"
+    props_mode: "minimal"
+  clean:
+    lighting_suffix: "bright even e-commerce softbox lighting, pure clean highlights"
+    camera_suffix: "50mm lens, f/8, centered hero product framing"
+    props_mode: "none"
+
+profiles:
+  staples_and_grains:
+    display_name: "Staples & Grains"
+    surface: "warm matte stoneware countertop"
+    scene: "bright modern Indian home kitchen pantry"
+    lighting: "soft natural morning daylight from the side"
+    camera: "eye-level 50mm studio product shot, shallow depth of field"
+    allowed_props:
+      - "unbranded wooden scoop"
+      - "small plain ceramic bowl"
+      - "linen kitchen towel"
+    negative_prompts: "brand logos, text overlays, cluttered labels, watermarks, distorted packaging"
+    product_type: pouch
+    strict_text: true
+    keywords: ["rice", "atta", "flour", "dal", "lentils", "grains", "pulses", "sugar", "salt", "oil", "spice", "masala"]
+
+  snacks_and_instant_food:
+    display_name: "Snacks & Instant Food"
+    surface: "clean light-oak kitchen counter"
+    scene: "sunlit contemporary home kitchen"
+    lighting: "bright warm natural daylight with soft contact shadow"
+    camera: "slightly elevated 45-degree hero angle, 50mm lens, soft background blur"
+    allowed_props:
+      - "plain white ceramic bowl"
+      - "unbranded stainless fork"
+      - "folded cotton napkin"
+    negative_prompts: "other brand logos, messy crumbs, distorted label text, duplicated words, watermarks"
+    product_type: pouch
+    strict_text: true
+    keywords: ["maggi", "noodles", "pasta", "chips", "biscuit", "cookies", "namkeen", "snack", "instant", "soup", "chocolate"]
+
+  beverages:
+    display_name: "Beverages"
+    surface: "cool honed marble bar counter"
+    scene: "airy sunlit cafe-style kitchen"
+    lighting: "crisp backlit daylight highlighting clean reflections"
+    camera: "low hero eye-level angle, 50mm lens, creamy bokeh background"
+    allowed_props:
+      - "plain clear glass"
+      - "subtle condensation droplets on table"
+      - "fresh mint leaf"
+    negative_prompts: "brand logos on glassware, extra bottles, warped labels, watermarks"
+    product_type: rigid
+    strict_text: true
+    keywords: ["tea", "coffee", "juice", "soda", "cola", "water", "drink", "beverage", "energy drink", "squash"]
+
+  dairy:
+    display_name: "Dairy"
+    surface: "matte white ceramic breakfast table"
+    scene: "fresh sunlit morning kitchen nook"
+    lighting: "cool-warm morning window light with clean highlights"
+    camera: "eye-level 50mm product shot, soft natural depth of field"
+    allowed_props:
+      - "plain ceramic pitcher"
+      - "simple wooden coaster"
+      - "clean linen cloth"
+    negative_prompts: "other dairy brands, spilled liquid mess, altered expiry text, watermarks"
+    product_type: rigid
+    strict_text: true
+    keywords: ["milk", "curd", "yogurt", "paneer", "butter", "cheese", "ghee", "cream", "dairy"]
+
+  personal_care:
+    display_name: "Personal Care"
+    surface: "smooth travertine stone vanity tray"
+    scene: "clean spa-inspired modern bathroom shelf"
+    lighting: "soft diffused daylight with gentle specular highlights"
+    camera: "eye-level 50mm commercial packshot, soft background bokeh"
+    allowed_props:
+      - "rolled white cotton hand towel"
+      - "smooth river pebbles"
+      - "plain ceramic dish"
+    negative_prompts: "other brand bottles, wet messy splatters, unreadable fine print, watermarks"
+    product_type: rigid
+    strict_text: true
+    keywords: ["soap", "shampoo", "conditioner", "toothpaste", "toothbrush", "body wash", "deodorant", "sanitizer", "handwash"]
+
+  skincare_and_cosmetics:
+    display_name: "Skincare & Cosmetics"
+    surface: "pale satin limestone plinth"
+    scene: "minimalist editorial beauty studio"
+    lighting: "soft sculpted key light with clean rim glow"
+    camera: "85mm macro-style studio shot, shallow depth of field"
+    allowed_props:
+      - "frosted glass prism"
+      - "single botanical leaf"
+      - "smooth travertine block"
+    negative_prompts: "other cosmetic brands, distorted ingredient text, harsh glare, watermarks"
+    product_type: rigid
+    strict_text: true
+    keywords: ["serum", "cream", "moisturizer", "sunscreen", "lipstick", "face wash", "lotion", "toner", "cosmetic", "skincare"]
+
+  household_cleaning:
+    display_name: "Household Cleaning"
+    surface: "clean light-grey quartz utility counter"
+    scene: "bright spotless modern laundry and kitchen space"
+    lighting: "bright crisp studio daylight, even illumination"
+    camera: "straight-on 50mm packshot, sharp label clarity"
+    allowed_props:
+      - "folded microfiber cloth"
+      - "unbranded wooden scrub brush"
+    negative_prompts: "cluttered sink, dirty dishes, other detergent brands, warped hazard labels, watermarks"
+    product_type: rigid
+    strict_text: true
+    keywords: ["detergent", "cleaner", "dishwash", "bleach", "disinfectant", "mop", "floor cleaner", "fabric softener"]
+
+  baby_care:
+    display_name: "Baby Care"
+    surface: "soft matte cream nursery table"
+    scene: "warm calm pastel-toned nursery room"
+    lighting: "gentle diffused morning sunlight, soft shadows"
+    camera: "eye-level 50mm gentle lifestyle shot, soft bokeh"
+    allowed_props:
+      - "folded organic muslin cloth"
+      - "unpainted smooth wooden block"
+    negative_prompts: "medical claims, harsh shadows, other baby brands, distorted safety warnings, watermarks"
+    product_type: rigid
+    strict_text: true
+    keywords: ["diaper", "baby wipes", "baby lotion", "baby powder", "baby shampoo", "feeding bottle", "infant"]
+
+  stationery:
+    display_name: "Stationery"
+    surface: "warm birchwood study desk"
+    scene: "neat sunlit minimalist home office"
+    lighting: "crisp overhead natural desk light"
+    camera: "slightly elevated 35-degree angle, 50mm lens, clean focus"
+    allowed_props:
+      - "plain ceramic pen cup"
+      - "closed unbranded kraft notebook"
+    negative_prompts: "branded pens, illegible cover text, messy papers, watermarks"
+    product_type: rigid
+    strict_text: true
+    keywords: ["pen", "pencil", "notebook", "marker", "highlighter", "stapler", "tape", "glue", "eraser", "folder"]
+
+  otc_health:
+    display_name: "OTC Health"
+    surface: "clean matte white clinical acrylic surface"
+    scene: "bright minimalist pharmacy-grade studio backdrop"
+    lighting: "even neutral-white studio softbox lighting, zero colour cast"
+    camera: "straight-on 50mm packshot, f/8, ultra-crisp text legibility"
+    allowed_props:
+      - "plain white ceramic tray"
+    negative_prompts: "medical claims, cure claims, depicted health effects, before-after bodies, pills scattered loosely, watermarks"
+    product_type: rigid
+    strict_text: true
+    keywords: ["tablet", "capsule", "syrup", "bandage", "ointment", "thermometer", "antiseptic", "pain relief", "vitamin", "otc"]
+
+  small_electronics:
+    display_name: "Small Electronics & Appliances"
+    surface: "matte slate architectural countertop"
+    scene: "sleek modern minimalist studio desk"
+    lighting: "controlled softbox key light with clean metallic edge highlights"
+    camera: "three-quarter 50mm commercial product shot, deep sharp focus"
+    allowed_props:
+      - "minimalist matte riser block"
+    negative_prompts: "tangled cables, fake brand logos, glowing fake screens, watermarks"
+    product_type: rigid
+    strict_text: true
+    keywords: ["kettle", "toaster", "blender", "mixer", "iron", "hair dryer", "trimmer", "charger", "earbuds", "speaker", "lamp"]
+
+  apparel:
+    display_name: "Apparel"
+    surface: "natural textured limestone and warm oak plinth"
+    scene: "airy daylight fashion lookbook studio"
+    lighting: "soft diffused window light preserving true fabric texture and colour"
+    camera: "50mm editorial product framing, gentle shadow depth"
+    allowed_props:
+      - "unbranded wooden hanger"
+      - "folded neutral linen fabric"
+    negative_prompts: "warped fabric weave, added logos, mannequin heads, watermarks"
+    product_type: apparel
+    strict_text: false
+    keywords: ["shirt", "t-shirt", "jeans", "kurta", "dress", "jacket", "hoodie", "socks", "cap", "scarf", "apparel", "clothing"]
+
+  neutral_studio:
+    display_name: "Neutral Studio"
+    surface: "smooth matte warm-white studio plinth"
+    scene: "clean minimalist commercial photography studio"
+    lighting: "balanced softbox key and fill lighting with soft contact shadow"
+    camera: "eye-level 50mm commercial packshot, sharp focus"
+    allowed_props: []
+    negative_prompts: "brand names, cluttered background, text overlays, distorted packaging, watermarks"
+    product_type: rigid
+    strict_text: true
+    keywords: []
+
